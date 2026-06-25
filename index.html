@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation | Gaurav & Priya</title>
+    <!-- Google Fonts for Elegant Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Animate.css for Animations -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fcf8f2;
+            color: #4a4a4a;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            padding: 20px;
+        }
+        .hero h2 {
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 70px;
+            margin: 20px 0;
+            color: #f1c40f;
+        }
+        /* Countdown Section */
+        .countdown-container {
+            padding: 60px 20px;
+            background-color: #fff;
+        }
+        .countdown-container h3 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            font-family: 'Great Vibes', cursive;
+            color: #b33939;
+        }
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        .time-box {
+            background: #fdf1f1;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            min-width: 80px;
+        }
+        .time-box span {
+            display: block;
+            font-size: 30px;
+            font-weight: 600;
+            color: #b33939;
+        }
+        /* Event Details */
+        .details {
+            padding: 60px 20px;
+            background: #fbf6f0;
+        }
+        .card {
+            background: #fff;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            padding: 40px 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border: 1px solid #f1c40f;
+        }
+        .card h4 {
+            font-size: 24px;
+            color: #b33939;
+            margin-bottom: 15px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            background-color: #b33939;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: 0.3s;
+        }
+        .btn:hover {
+            background-color: #8c2323;
+        }
+        /* Music Button */
+        #music-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #f1c40f;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            font-size: 20px;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+    </audio>
+    <button id="music-btn" onclick="toggleMusic()">🎵</button>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h2 class="animate__animated animate__fadeInDown">The Wedding of</h2>
+        <h1 class="animate__animated animate__heartBeat">Rahul & Priya</h1>
+        <p class="animate__animated animate__fadeInUp">We are getting married on November 25, 2026</p>
+    </section>
+
+    <!-- Countdown Section -->
+    <section class="countdown-container">
+        <h3>Counting Down to the Big Day</h3>
+        <div class="countdown">
+            <div class="time-box"><span id="days">00</span>Days</div>
+            <div class="time-box"><span id="hours">00</span>Hrs</div>
+            <div class="time-box"><span id="minutes">00</span>Min</div>
+            <div class="time-box"><span id="seconds">00</span>Sec</div>
+        </div>
+    </section>
+
+    <!-- Event Details Section -->
+    <section class="details">
+        <div class="card">
+            <h4>Wedding Ceremony</h4>
+            <p><strong>Date:</strong> 25th November 2026</p>
+            <p><strong>Time:</strong> 07:00 PM onwards</p>
+            <p><strong>Venue:</strong> The Royal Palace, GT Road, Pratapgarh</p>
+            <a href="https://maps.google.com" target="_blank" class="btn">📍 View Location</a>
+        </div>
+        
+        <div class="card">
+            <h4>Reception Party</h4>
+            <p><strong>Date:</strong> 27th November 2026</p>
+            <p><strong>Time:</strong> 08:00 PM onwards</p>
+            <p><strong>Venue:</strong> Grand Plaza Hotel, New Delhi</p>
+            <a href="https://maps.google.com" target="_blank" class="btn">📍 View Location</a>
+        </div>
+    </section>
+
+    <!-- JavaScript for Countdown and Music -->
+    <script>
+        // Countdown Timer
+        const weddingDate = new Date("Nov 25, 2026 19:00:00").getTime();
+
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                document.querySelector(".countdown").innerHTML = "<h4>The Wedding has Begun!</h4>";
+            }
+        }, 1000);
+
+        // Music Toggle
+        const music = document.getElementById("bg-music");
+        function toggleMusic() {
+            if (music.paused) {
+                music.play();
+                document.getElementById("music-btn").innerText = "⏸️";
+            } else {
+                music.pause();
+                document.getElementById("music-btn").innerText = "🎵";
+            }
+        }
+    </script>
+</body>
+</html>
